@@ -1,0 +1,40 @@
+pipeline:
+  identifier: Build_as_cmcintosh_harness_hello_dotnet_core_1747079228668
+  name: Build harness-hello-dotnet-core
+  orgIdentifier: default
+  projectIdentifier: default_project
+  properties:
+    ci:
+      codebase:
+        build: <+input>
+        connectorRef: account.Github_OAuth_1747078355368
+        repoName: as-cmcintosh/harness-hello-dotnet-core
+  stages:
+    - stage:
+        identifier: build
+        name: build
+        spec:
+          caching:
+            enabled: true
+          cloneCodebase: true
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  identifier: build_dotnet_app
+                  name: Build DotNet App
+                  spec:
+                    shell: Sh
+                    command: |-
+                      echo "Welcome to Harness CI"
+                      dotnet restore
+                      dotnet build --no-restore
+                      dotnet test --no-build --verbosity normal
+                  timeout: 1m
+          platform:
+            arch: Amd64
+            os: Linux
+          runtime:
+            spec: {}
+            type: Cloud
+        type: CI
